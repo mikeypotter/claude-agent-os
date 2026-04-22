@@ -101,10 +101,10 @@ Start a tmux session and launch Claude Code:
 tmux new-session -d -s orchestrator
 
 # Without Telegram (simpler to start)
-tmux send-keys -t orchestrator "cd ~ && claude --model claude-opus-4-5 --dangerously-skip-permissions" Enter
+tmux send-keys -t orchestrator "cd ~ && claude --model opus --dangerously-skip-permissions" Enter
 
 # With Telegram (requires Telegram bot setup — see below)
-# tmux send-keys -t orchestrator "cd ~ && claude --model claude-opus-4-5 --dangerously-skip-permissions --channels plugin:telegram@<marketplace-url>" Enter
+# tmux send-keys -t orchestrator "cd ~ && claude --model opus --dangerously-skip-permissions --channels plugin:telegram@<marketplace-url>" Enter
 ```
 
 Attach to the session to see it:
@@ -167,6 +167,14 @@ Test the learnings logger:
 
 cat ~/data/agent-learnings/test-skill.md
 ```
+
+## Recommended: Install QMD for memory search
+
+Once memory grows past ~20 files, linear MEMORY.md loading bloats agent context and degrades retrieval. The recommended fix is [QMD](https://github.com/tobi/qmd) — a markdown-aware semantic search MCP server by Tobi Lütke.
+
+Install QMD as an MCP server, then point it at your memory directories. Agents can call `mcp__qmd__query` to find relevant memories with hybrid lexical + semantic search instead of relying on linear MEMORY.md scanning.
+
+You can run Agent OS without QMD for small setups, but if you're running this seriously, install it early — see [docs/memory.md](memory.md#search-qmd-recommended) for the rationale and the QMD repo for install steps.
 
 ## Optional: Telegram setup
 

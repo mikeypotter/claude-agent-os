@@ -119,8 +119,16 @@ Before acting on a memory, the agent should verify it's still current:
 
 A memory that was true when it was written may no longer be true.
 
-## Search (optional: QMD)
+## Search: QMD (recommended)
 
-If you install the QMD MCP server, agents can search memory semantically instead of reading MEMORY.md linearly. QMD indexes all memory files and supports keyword search (BM25) and semantic search (vector embeddings). This becomes valuable when memory grows large (20+ files).
+Once memory grows past ~20 files, linear loading of MEMORY.md starts bloating context and agents miss relevant memories. **The recommended fix is to install [QMD](https://github.com/tobi/qmd) — a markdown-aware semantic search MCP server by Tobi Lütke.**
 
-Without QMD, MEMORY.md linear loading works well for smaller setups.
+QMD treats your memory directory (and any other markdown collections you point it at) as searchable corpora. It supports:
+
+- **Lexical search** (BM25) — fast keyword lookup
+- **Vector search** — semantic, meaning-based retrieval
+- **Hybrid + reranking** — combine both for best results
+
+Once installed, agents call `mcp__qmd__query` to find relevant memories instead of relying solely on MEMORY.md scanning. The OS works fine without QMD for small setups, but if you're running this seriously, install it early — the upgrade path from "works" to "scales" is one MCP install.
+
+See [setup.md](setup.md) for QMD install steps.
